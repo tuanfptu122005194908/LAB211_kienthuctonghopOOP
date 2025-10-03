@@ -1,0 +1,1721 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Learning Hub - Tuấn & Quân</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #333;
+        line-height: 1.6;
+      }
+
+     .header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        color: #667eea;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .header .subtitle {
+        color: #764ba2;
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+
+      .author-info {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+
+      .author-info a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-bottom: 2px solid white;
+        transition: all 0.3s;
+      }
+
+      .author-info a:hover {
+        border-bottom-color: #ffd700;
+        color: #ffd700;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        margin-left: 240px;
+      }
+
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+
+      .nav-tab {
+        background: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #667eea;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .nav-tab:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .nav-tab.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .content-section {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .card h2 {
+        color: #667eea;
+        margin-bottom: 1rem;
+        font-size: 1.8rem;
+        border-left: 5px solid #764ba2;
+        padding-left: 1rem;
+      }
+
+      .card h3 {
+        color: #764ba2;
+        margin: 1.5rem 0 1rem;
+        font-size: 1.4rem;
+      }
+
+      .card h4 {
+        color: #f5576c;
+        margin: 1rem 0 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .code-block {
+        background: linear-gradient(135deg, #232526 0%, #414345 100%);
+        color: #f8f8f2;
+        padding: 0.7rem 1.1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 0.7rem 0;
+        font-family: "Fira Mono", "Consolas", "Courier New", monospace;
+        font-size: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        white-space: pre;
+        line-height: 1.55;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      tr:hover {
+        background: #f8f9ff;
+      }
+
+      .highlight {
+        background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        padding: 0.2rem 0.5rem;
+        border-radius: 5px;
+        font-weight: 600;
+      }
+
+      .tag {
+        display: inline-block;
+        background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin: 0.2rem;
+        font-weight: 500;
+      }
+
+      .note {
+        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        color: white;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+        border-left: 5px solid #0652dd;
+      }
+
+      .example {
+        background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+        color: white;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+        border-left: 5px solid #00886a;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 1rem 0;
+      }
+
+      .question-card {
+        background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .question-card:hover {
+        transform: scale(1.03);
+      }
+
+      .question-card h4 {
+        color: #2d3436;
+        margin-bottom: 0.5rem;
+      }
+
+      ul,
+      ol {
+        margin-left: 2rem;
+        margin-top: 0.5rem;
+      }
+
+      li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        padding: 1rem 1rem;
+        text-align: center;
+        margin-top: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 -6px 24px rgba(102, 126, 234, 0.22);
+        border-radius: 12px;
+      }
+
+      .footer h3 {
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer p {
+        color: white;
+        font-size: 1.1rem;
+        margin: 0.8rem 0;
+        position: relative;
+        z-index: 1;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .footer strong {
+        font-size: 1.3rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.3rem 0.8rem;
+        border-radius: 10px;
+      }
+
+      .footer a {
+        color: #ffd700;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+        border-bottom: 2px solid #ffd700;
+        transition: all 0.3s;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer a:hover {
+        color: white;
+        border-bottom-color: white;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem 1rem 1rem 1rem;
+  z-index: 2000;
+  box-shadow: 2px 0 16px rgba(102, 126, 234, 0.08);
+  display: none; /* Sửa lại */
+  flex-direction: column;
+  gap: 2rem;
+}
+.sidebar.show {
+  display: flex;
+}
+
+      .sidebar-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+  text-shadow: 1.5px 2.5px 8px #764ba2, 0 1px 0 #fff;
+}
+
+/* .sidebar.show ~ .sidebar-toggle,
+.sidebar-overlay.show ~ .sidebar-toggle,
+body.sidebar-open .sidebar-toggle {
+  display: none !important;
+} */
+     .sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.sidebar-menu li {
+  margin-bottom: 1rem;
+}
+
+.sidebar-menu a {
+  display: block;
+  color: #ffd700;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,215,0,0.08) 100%);
+  border-radius: 12px;
+  padding: 0.55rem 1.1rem;
+  box-shadow: 0 2px 12px rgba(102,126,234,0.08);
+  text-shadow: 1px 2px 8px #764ba2, 0 1px 0 #fff;
+  border: 1.5px solid transparent;
+  transition: 
+    color 0.2s,
+    background 0.25s,
+    box-shadow 0.25s,
+    border 0.2s,
+    transform 0.15s;
+}
+
+.sidebar-menu a:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #ffd700 0%, #764ba2 100%);
+  text-shadow: 0 0 10px #ffd700, 0 2px 8px #764ba2;
+  border: 1.5px solid #ffd700;
+  box-shadow: 0 4px 18px #ffd70044, 0 2px 8px #764ba2;
+  transform: translateY(-2px) scale(1.04);
+}
+      .sidebar-contact {
+        font-size: 0.98rem;
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        padding-top: 1rem;
+      }
+
+      .sidebar-contact a {
+        color: #ffd700;
+        text-decoration: none;
+        font-weight: 500;
+        display: block;
+        margin-top: 0.3rem;
+      }
+
+      .sidebar-contact a:hover {
+        color: #fff;
+      }
+
+  .sidebar-toggle {
+  display: block;
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 2100;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  color: #ffd700;
+  border: none;
+  font-size: 2.2rem;
+  border-radius: 50%;
+  padding: 0.4rem 0.9rem 0.4rem 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(102, 126, 234, 0.25), 0 1.5px 6px #764ba2;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
+  outline: none;
+   margin-bottom: 150px;
+   margin-left: 210px;
+}
+
+.sidebar-toggle:hover, .sidebar-toggle:focus {
+  background: linear-gradient(135deg, #ffd700 0%, #764ba2 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35), 0 2px 8px #ffd700;
+  transform: scale(1.08) rotate(-8deg);
+}
+
+/* Tiêu đề các cấp với đổ bóng và gradient */
+.card h2 {
+  color: #fff;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  border-left: 6px solid #ffd700;
+  box-shadow: 0 4px 18px rgba(102, 126, 234, 0.18);
+  text-shadow: 1.5px 2.5px 8px #764ba2, 0 1px 0 #fff;
+  letter-spacing: 1px;
+}
+
+.card h3 {
+  color: #fff;
+  background: linear-gradient(90deg, #f093fb 0%, #667eea 100%);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  margin: 1.2rem 0 1rem;
+  font-size: 1.3rem;
+  box-shadow: 0 2px 10px rgba(240, 147, 251, 0.18);
+  text-shadow: 1px 2px 6px #764ba2, 0 1px 0 #fff;
+}
+
+.card h4 {
+  color: #f5576c;
+  background: linear-gradient(90deg, #ffeaa7 0%, #fdcb6e 100%);
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  margin: 1rem 0 0.5rem;
+  font-size: 1.08rem;
+  box-shadow: 0 1.5px 6px rgba(253, 203, 110, 0.18);
+  text-shadow: 1px 1.5px 4px #fdcb6e, 0 1px 0 #fff;
+  display: inline-block;
+}
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        z-index: 1999;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* RESPONSIVE - CHỈ MỘT BLOCK DUY NHẤT */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+        }
+
+        .sidebar.show {
+         display: flex;
+        }
+
+        .sidebar-toggle {
+          display: block;
+        }
+
+        .sidebar-overlay.show {
+          display: block;
+        }
+
+        .container {
+          margin-left: 0 !important;
+        }
+
+        body.sidebar-open {
+          overflow: hidden;
+        }
+
+        .header h1 {
+          font-size: 1.8rem;
+        }
+
+        .nav-tab {
+          padding: 0.8rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar">
+      <div class="sidebar-title">📑 Mục lục</div>
+      <ul class="sidebar-menu">
+        <li><a href="#" onclick="showSection('basics');return false;">Cơ bản</a></li>
+        <li><a href="#" onclick="showSection('control');return false;">Cấu trúc điều khiển</a></li>
+        <li><a href="#" onclick="showSection('oop');return false;">OOP</a></li>
+        <li><a href="#" onclick="showSection('advanced');return false;">Nâng cao</a></li>
+        <li><a href="#" onclick="showSection('collections');return false;">Collections</a></li>
+        <li><a href="#" onclick="showSection('exceptions');return false;">Exceptions</a></li>
+        <li><a href="#" onclick="showSection('interview');return false;">Câu hỏi PV</a></li>
+      </ul>
+    <div class="sidebar-contact">
+        <div>📞 Liên hệ:</div>
+        <a href="https://www.facebook.com/tuanvaquan" target="_blank">Facebook - Tuấn & Quân</a>
+      </div>
+    </div>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="header">
+      <h1>☕ Java Learning Hub</h1>
+      <p class="subtitle">Tài liệu học Java toàn diện - FPT University</p>
+    </div>
+
+    <div class="author-info">
+      <p>
+        📚 Tác giả: <strong>Tuấn & Quân</strong> | 📞 Liên hệ:
+        <a href="https://www.facebook.com/tuanvaquan" target="_blank">Facebook</a>
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('basics')">Cơ bản</button>
+        <button class="nav-tab" onclick="showSection('control')">Cấu trúc điều khiển</button>
+        <button class="nav-tab" onclick="showSection('oop')">OOP</button>
+        <button class="nav-tab" onclick="showSection('advanced')">Nâng cao</button>
+        <button class="nav-tab" onclick="showSection('collections')">Collections</button>
+        <button class="nav-tab" onclick="showSection('exceptions')">Exceptions</button>
+        <button class="nav-tab" onclick="showSection('interview')">Câu hỏi PV</button>
+      </div>
+
+      <!-- Cơ bản -->
+      <div id="basics" class="content-section active">
+        <div class="card">
+          <h2>1. Compile, JVM, JRE, JDK</h2>
+          <div class="note">
+            <strong>Quá trình biên dịch:</strong> Mã nguồn .java → javac →
+            Bytecode .class → JVM thực thi
+          </div>
+          <table>
+            <tr>
+              <th>Thành phần</th>
+              <th>Mô tả</th>
+            </tr>
+            <tr>
+              <td><span class="tag">JVM</span></td>
+              <td>Java Virtual Machine - Máy ảo chạy bytecode</td>
+            </tr>
+            <tr>
+              <td><span class="tag">JRE</span></td>
+              <td>JVM + Thư viện Java (để chạy chương trình)</td>
+            </tr>
+            <tr>
+              <td><span class="tag">JDK</span></td>
+              <td>JRE + Công cụ phát triển (javac, java, javadoc...)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>2. Kiểu dữ liệu & Biến</h2>
+          <h3>Kiểu nguyên thủy (Primitive Types)</h3>
+          <table>
+            <tr>
+              <th>Kiểu</th>
+              <th>Kích thước</th>
+              <th>Mô tả</th>
+            </tr>
+            <tr>
+              <td>byte</td>
+              <td>8-bit</td>
+              <td>Số nguyên nhỏ</td>
+            </tr>
+            <tr>
+              <td>short</td>
+              <td>16-bit</td>
+              <td>Số nguyên ngắn</td>
+            </tr>
+            <tr>
+              <td>int</td>
+              <td>32-bit</td>
+              <td>Số nguyên chuẩn</td>
+            </tr>
+            <tr>
+              <td>long</td>
+              <td>64-bit</td>
+              <td>Số nguyên lớn</td>
+            </tr>
+            <tr>
+              <td>float</td>
+              <td>32-bit</td>
+              <td>Số thực độ chính xác đơn</td>
+            </tr>
+            <tr>
+              <td>double</td>
+              <td>64-bit</td>
+              <td>Số thực độ chính xác kép</td>
+            </tr>
+            <tr>
+              <td>char</td>
+              <td>16-bit</td>
+              <td>Ký tự Unicode</td>
+            </tr>
+            <tr>
+              <td>boolean</td>
+              <td>1-bit</td>
+              <td>true hoặc false</td>
+            </tr>
+          </table>
+
+          <h3>Các loại biến</h3>
+          <ul>
+            <li>
+              <span class="highlight">Local variable:</span> Khai báo trong
+              phương thức
+            </li>
+            <li>
+              <span class="highlight">Instance variable:</span> Thuộc đối tượng
+            </li>
+            <li>
+              <span class="highlight">Static variable:</span> Dùng chung cho tất
+              cả đối tượng
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>3. Final Keyword</h2>
+          <table>
+            <tr>
+              <th>Ứng dụng</th>
+              <th>Mô tả</th>
+            </tr>
+            <tr>
+              <td>Biến final</td>
+              <td>Không thể thay đổi giá trị sau khi gán</td>
+            </tr>
+            <tr>
+              <td>Phương thức final</td>
+              <td>Không thể bị ghi đè trong lớp con</td>
+            </tr>
+            <tr>
+              <td>Lớp final</td>
+              <td>Không thể kế thừa</td>
+            </tr>
+          </table>
+          <div class="code-block">
+            <pre><code>
+final int MAX = 100; // Biến không thể gán lại
+
+final class Animal { } // Không thể tạo lớp con kế thừa Animal
+
+class A {
+    final void show() {
+        System.out.println("Hello");
+    }
+}
+  </code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. String & Auto Boxing</h2>
+          <h3>String - Kiểu bất biến</h3>
+          <div class="code-block">
+            <pre><code>
+String s1 = "hello";           // literal
+String s2 = new String("hi");  // object
+
+// So sánh
+s1 == s2        // false (so sánh địa chỉ)
+s1.equals(s2)   // true (so sánh nội dung)
+  </code></pre>
+          </div>
+
+          <h3>Auto Boxing & Unboxing</h3>
+          <div class="example">
+            <strong>Auto Boxing:</strong> Kiểu nguyên thủy → Wrapper class<br />
+            <code>int x = 10; Integer y = x;</code>
+          </div>
+          <div class="example">
+            <strong>Unboxing:</strong> Wrapper class → Kiểu nguyên thủy<br />
+            <code>Integer a = 20; int b = a;</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cấu trúc điều khiển -->
+      <div id="control" class="content-section">
+        <div class="card">
+          <h2>1. Array (Mảng)</h2>
+          <div class="code-block">
+            <pre><code>
+// Khai báo và khởi tạo
+int[] arr = new int[5];
+String[] names = {"A", "B", "C"};
+
+// Truy cập phần tử
+arr[0] = 10;
+System.out.println(arr[0]);
+  </code></pre>
+          </div>
+          <div class="note">
+            <strong>Lưu ý:</strong> Chỉ số bắt đầu từ 0. Truy cập sai chỉ số →
+            ArrayIndexOutOfBoundsException
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Vòng lặp For</h2>
+          <div class="grid-2">
+            <div>
+              <h4>For cơ bản</h4>
+              <div class="code-block">
+                <pre><code>
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+        </code></pre>
+              </div>
+            </div>
+            <div>
+              <h4>For-each</h4>
+              <div class="code-block">
+                <pre><code>
+int[] nums = {1, 2, 3};
+for (int n : nums) {
+    System.out.println(n);
+}
+        </code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Switch Case</h2>
+          <div class="code-block">
+            <pre><code>
+int day = 2;
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    default:
+        System.out.println("Other");
+}
+    </code></pre>
+          </div>
+          <div class="note">
+            <strong>Hỗ trợ:</strong> int, char, String, enum (từ Java 7)
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. While & Do-While</h2>
+          <div class="grid-2">
+            <div>
+              <h4>While (kiểm tra trước)</h4>
+              <div class="code-block">
+                <pre><code>
+int i = 0;
+while (i < 3) {
+    System.out.println(i);
+    i++;
+}
+        </code></pre>
+              </div>
+            </div>
+            <div>
+              <h4>Do-While (thực hiện trước)</h4>
+              <div class="code-block">
+                <pre><code>
+int i = 0;
+do {
+    System.out.println(i);
+    i++;
+} while (i < 3);
+        </code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>5. Casting (Ép kiểu)</h2>
+          <table>
+            <tr>
+              <th>Loại</th>
+              <th>Mô tả</th>
+              <th>Ví dụ</th>
+            </tr>
+            <tr>
+              <td>Widening (tự động)</td>
+              <td>Kiểu nhỏ → lớn</td>
+              <td><code>int a = 10; double b = a;</code></td>
+            </tr>
+            <tr>
+              <td>Narrowing (tường minh)</td>
+              <td>Kiểu lớn → nhỏ</td>
+              <td><code>double x = 9.7; int y = (int)x;</code></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- OOP -->
+      <div id="oop" class="content-section">
+        <div class="card">
+          <h2>1. Class & Object</h2>
+          <div class="note">
+            <strong>Class:</strong> Khuôn mẫu định nghĩa thuộc tính và hành
+            vi<br />
+            <strong>Object:</strong> Thể hiện (instance) của class
+          </div>
+          <div class="code-block">
+            <pre><code>
+class Student {
+    String name;
+    int age;
+    void study() {
+        System.out.println(name + " is studying");
+    }
+}
+// Tạo object
+Student s = new Student();
+s.name = "An";
+s.study();
+  </code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Constructor</h2>
+          <div class="example">
+            Hàm khởi tạo được gọi khi tạo đối tượng. Trùng tên với class, không
+            có kiểu trả về.
+          </div>
+          <div class="code-block">
+            <pre><code>
+class Student {
+    String name;
+    // Constructor
+    Student(String n) {
+        name = n;
+    }
+}
+    </code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. super & this Keyword</h2>
+          <h3>super - Gọi thành phần lớp cha</h3>
+          <div class="code-block">
+            <pre><code>
+class Parent {
+    int x = 10;
+    void show() { }
+}
+class Child extends Parent {
+    int x = 20;
+    void display() {
+        System.out.println(super.x); // 10
+        super.show();
+    }
+}
+    </code></pre>
+          </div>
+
+          <h3>this - Tham chiếu đối tượng hiện tại</h3>
+          <div class="code-block">
+            <pre><code>
+class Student {
+    String name;
+    Student(String name) {
+        this.name = name; // Phân biệt biến instance
+    }
+    Student() {
+        this("Unknown"); // Gọi constructor khác
+    }
+}
+    </code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>4. Access Modifiers</h2>
+          <table>
+            <tr>
+              <th>Modifier</th>
+              <th>Cùng lớp</th>
+              <th>Cùng package</th>
+              <th>Kế thừa</th>
+              <th>Khác package</th>
+            </tr>
+            <tr>
+              <td><span class="tag">private</span></td>
+              <td>✔</td>
+              <td>✘</td>
+              <td>✘</td>
+              <td>✘</td>
+            </tr>
+            <tr>
+              <td><span class="tag">default</span></td>
+              <td>✔</td>
+              <td>✔</td>
+              <td>✘</td>
+              <td>✘</td>
+            </tr>
+            <tr>
+              <td><span class="tag">protected</span></td>
+              <td>✔</td>
+              <td>✔</td>
+              <td>✔</td>
+              <td>✘</td>
+            </tr>
+            <tr>
+              <td><span class="tag">public</span></td>
+              <td>✔</td>
+              <td>✔</td>
+              <td>✔</td>
+              <td>✔</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+  <h2>5. Tính đóng gói (Encapsulation)</h2>
+  <div class="note">
+    Giấu dữ liệu nội bộ và chỉ cho phép truy cập qua getter/setter
+  </div>
+  <div class="code-block">
+    <pre><code>
+class Student {
+    private String name; // Giấu biến
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String n) {
+        if (n != null)
+            name = n;
+    }
+}
+    </code></pre>
+  </div>
+</div>
+
+<div class="card">
+  <h2>6. Tính kế thừa (Inheritance)</h2>
+  <div class="note">
+    Java chỉ hỗ trợ kế thừa đơn (một lớp con chỉ kế thừa một lớp cha)
+  </div>
+  <div class="code-block">
+    <pre><code>
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Bark");
+    }
+}
+    </code></pre>
+  </div>
+</div>
+
+<div class="card">
+  <h2>7. Tính đa hình (Polymorphism)</h2>
+  <table>
+    <tr>
+      <th>Loại</th>
+      <th>Mô tả</th>
+      <th>Ví dụ</th>
+    </tr>
+    <tr>
+      <td>Compile-time (Overloading)</td>
+      <td>Nhiều phương thức cùng tên khác tham số</td>
+      <td>print(String) vs print(int)</td>
+    </tr>
+    <tr>
+      <td>Runtime (Overriding)</td>
+      <td>Lớp con ghi đè phương thức lớp cha</td>
+      <td>@Override</td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>8. Abstract Class & Interface</h2>
+  <div class="grid-2">
+    <div>
+      <h4>Abstract Class</h4>
+      <div class="code-block">
+        <pre><code>
+abstract class Animal {
+    abstract void sound();
+    void run() {
+        System.out.println("Running");
+    }
+}
+        </code></pre>
+      </div>
+    </div>
+    <div>
+      <h4>Interface</h4>
+      <div class="code-block">
+        <pre><code>
+interface Flyable {
+    void fly();
+}
+
+class Bird implements Flyable {
+    public void fly() {
+        System.out.println("Flying");
+    }
+}
+        </code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+          <h3>So sánh</h3>
+          <table>
+            <tr>
+              <th>Đặc điểm</th>
+              <th>Abstract class</th>
+              <th>Interface</th>
+            </tr>
+            <tr>
+              <td>Kế thừa</td>
+              <td>extends</td>
+              <td>implements</td>
+            </tr>
+            <tr>
+              <td>Số lượng</td>
+              <td>Một lớp cha</td>
+              <td>Nhiều interface</td>
+            </tr>
+            <tr>
+              <td>Thành phần</td>
+              <td>Biến, phương thức cụ thể & trừu tượng</td>
+              <td>Chỉ phương thức trừu tượng (Java < 8)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Nâng cao -->
+      <div id="advanced" class="content-section">
+  <div class="card">
+    <h2>1. instanceof Operator</h2>
+    <div class="note">
+      Kiểm tra một đối tượng có phải là thể hiện của một lớp hoặc interface không
+    </div>
+    <div class="code-block">
+      <pre><code>
+String s = "hello";
+System.out.println(s instanceof String); // true
+System.out.println(s instanceof Object); // true
+// Nếu object là null, luôn trả về false
+      </code></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Thứ tự khởi tạo</h2>
+    <div class="example">
+      <strong>1.</strong> Static block (chạy đầu tiên, chỉ 1 lần)<br />
+      <strong>2.</strong> Instance block (chạy trước constructor)<br />
+      <strong>3.</strong> Constructor
+    </div>
+    <div class="code-block">
+      <pre><code>
+class Test {
+    static {
+        System.out.println("Static block");
+    }
+    {
+        System.out.println("Instance block");
+    }
+    Test() {
+        System.out.println("Constructor");
+    }
+}
+// Output khi tạo 2 object:
+// Static block
+// Instance block
+// Constructor
+// Instance block
+// Constructor
+      </code></pre>
+    </div>
+  </div>
+</div>
+
+      <!-- Collections -->
+      <div id="collections" class="content-section">
+        <div class="card">
+          <h2>1. Collection vs Collections</h2>
+          <table>
+            <tr>
+              <th>Collection</th>
+              <th>Collections</th>
+            </tr>
+            <tr>
+              <td>Interface gốc trong Collection Framework</td>
+              <td>Lớp tiện ích với các phương thức hỗ trợ</td>
+            </tr>
+            <tr>
+              <td>
+                <code
+                  >Collection&lt;String&gt; c = new ArrayList&lt;&gt;();</code
+                >
+              </td>
+              <td><code>Collections.sort(list);</code></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>2. List, Set, Map</h2>
+          <table>
+            <tr>
+              <th>Loại</th>
+              <th>Đặc điểm</th>
+              <th>Lớp triển khai</th>
+            </tr>
+            <tr>
+              <td><span class="tag">List</span></td>
+              <td>Có thứ tự, cho phép trùng lặp</td>
+              <td>ArrayList, LinkedList, Vector</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Set</span></td>
+              <td>Không trùng lặp, không đảm bảo thứ tự</td>
+              <td>HashSet, LinkedHashSet, TreeSet</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Map</span></td>
+              <td>Lưu cặp key-value, key không trùng</td>
+              <td>HashMap, LinkedHashMap, TreeMap</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>3. ArrayList vs LinkedList</h2>
+          <table>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>ArrayList</th>
+              <th>LinkedList</th>
+            </tr>
+            <tr>
+              <td>Cấu trúc</td>
+              <td>Mảng động</td>
+              <td>Danh sách liên kết đôi</td>
+            </tr>
+            <tr>
+              <td>Truy xuất (get)</td>
+              <td>O(1) - Nhanh</td>
+              <td>O(n) - Chậm</td>
+            </tr>
+            <tr>
+              <td>Thêm/Xóa giữa</td>
+              <td>O(n) - Chậm</td>
+              <td>O(1) - Nhanh</td>
+            </tr>
+            <tr>
+              <td>Bộ nhớ</td>
+              <td>Ít hơn</td>
+              <td>Nhiều hơn (lưu con trỏ)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>4. HashSet vs TreeSet</h2>
+          <div class="grid-2">
+            <div>
+              <h4>HashSet</h4>
+              <ul>
+                <li>Không có thứ tự</li>
+                <li>Cho phép null</li>
+                <li>Hiệu suất cao O(1)</li>
+              </ul>
+            </div>
+            <div>
+              <h4>TreeSet</h4>
+              <ul>
+                <li>Có thứ tự sắp xếp</li>
+                <li>Không cho phép null</li>
+                <li>Hiệu suất O(log n)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>5. HashMap vs TreeMap</h2>
+          <table>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>HashMap</th>
+              <th>TreeMap</th>
+            </tr>
+            <tr>
+              <td>Thứ tự</td>
+              <td>Không đảm bảo</td>
+              <td>Sắp xếp theo key</td>
+            </tr>
+            <tr>
+              <td>Null key</td>
+              <td>Cho phép 1 null</td>
+              <td>Không cho phép</td>
+            </tr>
+            <tr>
+              <td>Hiệu suất</td>
+              <td>O(1)</td>
+              <td>O(log n)</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+  <h2>6. Comparable vs Comparator</h2>
+  <table>
+    <tr>
+      <th>Tiêu chí</th>
+      <th>Comparable</th>
+      <th>Comparator</th>
+    </tr>
+    <tr>
+      <td>Package</td>
+      <td>java.lang</td>
+      <td>java.util</td>
+    </tr>
+    <tr>
+      <td>Phương thức</td>
+      <td>compareTo(T o)</td>
+      <td>compare(T o1, T o2)</td>
+    </tr>
+    <tr>
+      <td>Vị trí</td>
+      <td>Trong class cần sắp xếp</td>
+      <td>Class riêng bên ngoài</td>
+    </tr>
+    <tr>
+      <td>Mục đích</td>
+      <td>Sắp xếp tự nhiên</td>
+      <td>Sắp xếp tùy chỉnh</td>
+    </tr>
+  </table>
+  <div class="code-block">
+    <pre><code>
+// Comparable
+class Student implements Comparable&lt;Student&gt; {
+    int age;
+    public int compareTo(Student s) {
+        return this.age - s.age;
+    }
+}
+
+// Comparator
+Comparator&lt;Student&gt; byName = (s1, s2) -> s1.name.compareTo(s2.name);
+    </code></pre>
+  </div>
+</div>
+      </div>
+
+      <!-- Exceptions -->
+      <div id="exceptions" class="content-section">
+        <div class="card">
+          <h2>1. Exception là gì?</h2>
+          <div class="note">
+            Exception là lỗi xảy ra trong quá trình chạy chương trình, khiến
+            luồng thực thi bị gián đoạn
+          </div>
+          <h3>Phân loại Exception</h3>
+          <table>
+            <tr>
+              <th>Loại</th>
+              <th>Mô tả</th>
+              <th>Ví dụ</th>
+            </tr>
+            <tr>
+              <td><span class="tag">Checked</span></td>
+              <td>Bắt buộc xử lý tại compile-time</td>
+              <td>IOException, SQLException</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Unchecked</span></td>
+              <td>Không bắt buộc xử lý (RuntimeException)</td>
+              <td>NullPointerException, ArrayIndexOutOfBoundsException</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Error</span></td>
+              <td>Lỗi nghiêm trọng không thể xử lý</td>
+              <td>OutOfMemoryError, StackOverflowError</td>
+            </tr>
+          </table>
+        </div>
+
+       <div class="card">
+  <h2>2. Try-Catch-Finally</h2>
+  <div class="code-block">
+    <pre><code>
+try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Không thể chia cho 0");
+} finally {
+    System.out.println("Luôn chạy dù có lỗi hay không");
+}
+    </code></pre>
+  </div>
+  <div class="grid-2">
+    <div class="note">
+      <strong>try:</strong> Chứa mã có thể phát sinh lỗi
+    </div>
+    <div class="note">
+      <strong>catch:</strong> Bắt và xử lý lỗi cụ thể
+    </div>
+  </div>
+  <div class="example">
+    <strong>finally:</strong> Luôn được thực thi, dùng để đóng tài nguyên (file, connection...)
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. throw vs throws</h2>
+  <table>
+    <tr>
+      <th>Tiêu chí</th>
+      <th>throw</th>
+      <th>throws</th>
+    </tr>
+    <tr>
+      <td>Vị trí</td>
+      <td>Trong thân phương thức</td>
+      <td>Trong khai báo phương thức</td>
+    </tr>
+    <tr>
+      <td>Mục đích</td>
+      <td>Ném ra exception cụ thể</td>
+      <td>Khai báo exception có thể ném</td>
+    </tr>
+    <tr>
+      <td>Số lượng</td>
+      <td>Chỉ ném 1 exception</td>
+      <td>Có thể khai báo nhiều exception</td>
+    </tr>
+  </table>
+  <div class="code-block">
+    <pre><code>
+// throw
+void checkAge(int age) {
+    if (age < 18) {
+        throw new IllegalArgumentException("Chưa đủ tuổi");
+    }
+}
+
+// throws
+void readFile() throws IOException {
+    // code đọc file
+}
+    </code></pre>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. Custom Exception</h2>
+  <div class="code-block">
+    <pre><code>
+class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}
+
+// Sử dụng
+void validateAge(int age) throws InvalidAgeException {
+    if (age < 18) {
+        throw new InvalidAgeException("Tuổi phải >= 18");
+    }
+}
+    </code></pre>
+  </div>
+</div>
+
+        <div class="card">
+  <h2>5. Override Exception Rules</h2>
+  <div class="note">
+    Khi override phương thức có exception, phương thức con:
+  </div>
+  <ul>
+    <li>Không được ném checked exception mới nếu cha không ném</li>
+    <li>Có thể ném exception cùng loại hoặc con của exception cha</li>
+    <li>Có thể ném bất kỳ unchecked exception</li>
+  </ul>
+  <div class="code-block">
+    <pre><code>
+class Parent {
+    void doSomething() throws IOException { }
+}
+
+class Child extends Parent {
+    @Override
+    void doSomething() throws FileNotFoundException { } // ✅ OK
+
+    // void doSomething() throws SQLException { } // ❌ Error
+}
+    </code></pre>
+  </div>
+</div>
+      </div>
+
+      <!-- Câu hỏi PV -->
+      <div id="interview" class="content-section">
+        <div class="card">
+          <h2>💼 100 Câu hỏi phỏng vấn Java thường gặp</h2>
+          <div class="note">
+            Tập hợp câu hỏi từ cơ bản đến nâng cao, giúp bạn chuẩn bị cho phỏng
+            vấn Java
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>I. Câu hỏi cơ bản (1-20)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>1. JVM là gì? So sánh với JRE và JDK?</h4>
+              <p>
+                JVM: Máy ảo Java chạy bytecode<br />
+                JRE: JVM + thư viện<br />
+                JDK: JRE + công cụ phát triển
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>2. Java có phải ngôn ngữ OOP thuần túy không?</h4>
+              <p>Không, vì Java có kiểu nguyên thủy (int, boolean...)</p>
+            </div>
+            <div class="question-card">
+              <h4>3. Tại sao Java không hỗ trợ đa kế thừa class?</h4>
+              <p>Để tránh Diamond Problem (xung đột phương thức)</p>
+            </div>
+            <div class="question-card">
+              <h4>4. Final, finally, finalize khác nhau?</h4>
+              <p>
+                final: từ khóa<br />
+                finally: khối trong try-catch<br />
+                finalize: phương thức trước GC
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>5. Biến static là gì?</h4>
+              <p>Biến dùng chung cho tất cả đối tượng của class</p>
+            </div>
+            <div class="question-card">
+              <h4>6. == và equals() khác nhau?</h4>
+              <p>
+                ==: so sánh địa chỉ bộ nhớ<br />
+                equals(): so sánh nội dung
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>7. String, StringBuilder, StringBuffer?</h4>
+              <p>
+                String: immutable<br />
+                StringBuilder: mutable, không thread-safe<br />
+                StringBuffer: mutable, thread-safe
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>8. Tại sao String là immutable?</h4>
+              <p>Tăng bảo mật, cache trong String Pool, thread-safe</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>II. OOP (21-40)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>21. Class và Object khác nhau?</h4>
+              <p>
+                Class: khuôn mẫu<br />
+                Object: thể hiện của class
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>22. Overriding vs Overloading?</h4>
+              <p>
+                Overloading: cùng tên khác tham số<br />
+                Overriding: lớp con ghi đè lớp cha
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>23. Polymorphism là gì?</h4>
+              <p>Đa hình: Compile-time (Overloading) và Runtime (Overriding)</p>
+            </div>
+            <div class="question-card">
+              <h4>24. Interface vs Abstract class?</h4>
+              <p>
+                Interface: chỉ phương thức trừu tượng<br />
+                Abstract: có cả cụ thể và trừu tượng
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>III. Exception (41-50)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>41. Exception và Error khác nhau?</h4>
+              <p>
+                Exception: có thể xử lý<br />
+                Error: lỗi nghiêm trọng không xử lý được
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>42. Checked vs Unchecked Exception?</h4>
+              <p>
+                Checked: bắt buộc xử lý<br />
+                Unchecked: không bắt buộc (RuntimeException)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>IV. Collection Framework (51-70)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>51. Collection vs Collections?</h4>
+              <p>
+                Collection: interface<br />
+                Collections: lớp tiện ích
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>52. ArrayList vs LinkedList?</h4>
+              <p>
+                ArrayList: truy xuất nhanh<br />
+                LinkedList: thêm/xóa nhanh
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>53. HashSet vs TreeSet?</h4>
+              <p>
+                HashSet: không thứ tự, O(1)<br />
+                TreeSet: có thứ tự, O(log n)
+              </p>
+            </div>
+            <div class="question-card">
+              <h4>54. Comparable vs Comparator?</h4>
+              <p>
+                Comparable: sắp xếp tự nhiên<br />
+                Comparator: sắp xếp tùy chỉnh
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>V. Functional & Stream (71-85)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>71. Functional Interface là gì?</h4>
+              <p>Interface có duy nhất 1 phương thức trừu tượng</p>
+            </div>
+            <div class="question-card">
+              <h4>72. Lambda expression?</h4>
+              <p>Cú pháp ngắn gọn cho functional interface</p>
+            </div>
+            <div class="question-card">
+              <h4>73. Stream API là gì?</h4>
+              <p>Xử lý collection theo kiểu hàm (functional programming)</p>
+            </div>
+            <div class="question-card">
+              <h4>74. Optional là gì?</h4>
+              <p>Container object giúp tránh NullPointerException</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>VI. Câu hỏi nâng cao (86-100)</h2>
+          <div class="grid-2">
+            <div class="question-card">
+              <h4>86. Synchronized là gì?</h4>
+              <p>Đảm bảo chỉ 1 thread truy cập tại một thời điểm</p>
+            </div>
+            <div class="question-card">
+              <h4>87. Deadlock là gì?</h4>
+              <p>2 thread chờ nhau giải phóng tài nguyên</p>
+            </div>
+            <div class="question-card">
+              <h4>88. Thread-safe là gì?</h4>
+              <p>Code hoạt động đúng khi nhiều thread cùng truy cập</p>
+            </div>
+            <div class="question-card">
+              <h4>89. Singleton Pattern?</h4>
+              <p>Design pattern đảm bảo chỉ có 1 instance duy nhất</p>
+            </div>
+            <div class="question-card">
+              <h4>90. Reflection là gì?</h4>
+              <p>Kiểm tra và thay đổi cấu trúc class tại runtime</p>
+            </div>
+            <div class="question-card">
+              <h4>91. Serialization?</h4>
+              <p>Chuyển object thành byte stream để lưu trữ/truyền đi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <h3>🎓 Chúc bạn học tốt Java!</h3>
+      <p>
+        Tài liệu được biên soạn bởi <strong>Tuấn & Quân</strong> - FPT
+        University
+      </p>
+      <p>
+        📞 Liên hệ:
+        <a href="https://www.facebook.com/tuanvaquan" target="_blank"
+          >Facebook - Tuấn và Quân</a
+        >
+      </p>
+    </div>
+
+    <script>
+      function showSection(sectionId) {
+        const sections = document.querySelectorAll(".content-section");
+        sections.forEach((section) => section.classList.remove("active"));
+        document.getElementById(sectionId).classList.add("active");
+
+        const tabs = document.querySelectorAll(".nav-tab");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        
+        const activeTab = Array.from(tabs).find(tab => 
+          tab.getAttribute('onclick').includes(sectionId)
+        );
+        if (activeTab) activeTab.classList.add('active');
+
+        if (window.innerWidth <= 900) {
+          toggleSidebar();
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        const body = document.body;
+        
+        if (sidebar.classList.contains('show')) {
+          sidebar.classList.remove('show');
+          overlay.classList.remove('show');
+          body.classList.remove('sidebar-open');
+        } else {
+          sidebar.classList.add('show');
+          overlay.classList.add('show');
+          body.classList.add('sidebar-open');
+        }
+      }
+    </script>
+  </body>
+</html>
